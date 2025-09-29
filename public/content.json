@@ -1,0 +1,112 @@
+{
+  "title": "Adélka + Zdeněk",
+  "subtitle": "4.7.2026",
+  "sections": [
+    {
+      "id": "place_date",
+      "title": "Kdy a kde",
+      "body": "4. července 2026 na Ranchi Tyra u Třince."
+    },
+    {
+      "id": "dress_code",
+      "title": "Dress Code",
+      "body": "Sky Blue, Sage Green & Peach"
+    },
+    {
+      "id": "people",
+      "title": "Důležití lidé",
+      "body": "Vybrali jsme si ten nejlepší tým, který se o nás postará."
+    }
+  ],
+  "gallery": [
+    
+  ],
+  "info": [
+    {
+      "q": "Jak se na Ranch dostat?",
+      "a": "Ideálně autem, parkování je možné přímo na místě. Odvoz po svatbě bude zajištěn."
+    },
+    {
+      "q": "Jak je to s ubytováním?",
+      "a":"Ubytování si můžete zařídit po vlastní ose, například v Třinci, odvoz po svatbě bude zajištěn."
+    },
+    {
+      "q": "Fotky ze svatby?",
+      "a": "Prosíme, abyste během obřadu nechali své telefony schované, po celý den budou přítomni profesionální fotografové, fotky vám následně rádi zpřístupníme. Pokud byste chtěli sdílet své vlastní fotky z odpoledního a večerního programu, můžete je nahrát dole na tomto webu"
+    },
+    {
+      "q": "Co když nemohu přijít?",
+      "a": "Dejte nám, prosím, vědět co nejdříve."
+    },
+    {
+      "q": "Jsem alergik/čka, co s jídlem?",
+      "a": "Dejte nám, prosím, vědět předem. Budeme se snažit najít variantu pro každého."
+    },
+    {
+      "q": "Svatební dar?",
+      "a":"Stačí, když dorazíte - ale pokud byste chtěli, přispějte raději na naše nová dobrodružství, než abyste nám kupovali hrnce. 😎"
+    }
+  ],
+  "program": [
+    {
+      "title": "Příjezd hostů a welcome drink",
+      "detail": "13:00",
+      "icon": "/icons/glass.svg"
+    },
+    {
+      "title": "Obřad",
+      "detail": "14:00",
+      "icon": "/icons/arch.svg"
+    },
+    {
+      "title": "Oběd ve stodole",
+      "detail": "15:00",
+      "icon": "/icons/lunch.svg"
+    },
+    {
+      "title": "Volná zábava",
+      "detail": "16:00",
+      "icon": "/icons/dice.svg"
+    },
+    {
+      "title": "Coffee Break",
+      "detail": "16:00",
+      "icon": "/icons/coffee.svg"
+    },
+    {
+      "title": "Krájení dortu",
+      "detail": "16:30",
+      "icon": "/icons/cake.svg"
+    },
+    {
+      "title": "Hromadná zábava",
+      "detail": "17:00",
+      "icon": "/icons/party.svg"
+    },
+    {
+      "title": "Večerní raut",
+      "detail": "18:30",
+      "icon": "/icons/bbq.svg"
+    },
+    {
+      "title": "Házení květinou",
+      "detail": "19:00",
+      "icon": "/icons/bouquet.svg"
+    },
+    {
+      "title": "Hudba hraje",
+      "detail": "19:30",
+      "icon": "/icons/dj.svg"
+    },
+    {
+      "title": "První tanec",
+      "detail": "20:00 - 20:01",
+      "icon": "/icons/dance.svg"
+    },
+    {
+      "title": "Hudba hraje dál",
+      "detail": "20:02",
+      "icon": "/icons/dj.svg"
+    }
+  ]
+}

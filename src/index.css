@@ -1,0 +1,128 @@
+/* Tailwind v4 imports (preflight + utilities) */
+@import url("https://fonts.googleapis.com/css2?family=Qwigley&display=swap");
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+@import "tailwindcss";
+@theme {
+  --font-qwigley: "Qwigley", regular; 
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* White wedding theme with baby-blue & pink accents */
+  --bg: #ffffff;
+  --muted: #fbfbfd;
+  --accent-blue: #95B4D9; /* sky blue */
+  --accent-green: #9FA088; /* Sage green */
+  --accent-pink: #DDBFC1; /* Peach */
+  --text: #0f172a;
+  --muted-text: #6b7280;
+
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+a {
+  font-weight: 500;
+  color: #6476ff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #5163e8;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Continuous full-page gradient: soft baby-blue -> white -> baby-pink
+     The stops are spread so the gradient flows smoothly through the sections */
+  background: linear-gradient(180deg,
+    var(--accent-blue) 0%,    /* top — baby blue */
+    rgba(255,255,255,0.95) 34%, /* soft white transition */
+    var(--bg) 50%,            /* center white */
+    rgba(255,240,246,0.92) 72%, /* soft pink wash */
+    var(--accent-pink) 100%  /* bottom — baby pink */
+  );
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Minimal button defaults; prefer Tailwind utilities */
+button { font-family: inherit; }
+
+@media (prefers-color-scheme: light) {
+  :root { color: var(--text); background-color: var(--bg); }
+}
+
+/* Liquid glass utility classes and subtle sheen animation */
+@keyframes sheen {
+  0% { transform: translateX(-120%) rotate(10deg); opacity: 0; }
+  10% { opacity: 0.18; }
+  50% { transform: translateX(40%) rotate(10deg); opacity: 0.22; }
+  100% { transform: translateX(120%) rotate(10deg); opacity: 0; }
+}
+
+.glass-weak {
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+  border: 1px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,240,246,0.45));
+  border: 1px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 20px 40px rgba(15,23,42,0.08);
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sheen::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -120%;
+  width: 240%;
+  height: 180%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.35), rgba(255,255,255,0.06) 45%, rgba(255,255,255,0));
+  transform: rotate(10deg);
+  /* animation runs only on hover — see rules below */
+}
+
+/* Run sheen only when parent is hovered to reduce motion and make it a subtle highlight */
+.content-card:hover .sheen::before,
+.glass-strong:hover .sheen::before {
+  animation: sheen 6s linear infinite;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .content-card:hover .sheen::before,
+  .glass-strong:hover .sheen::before {
+    animation: none;
+  }
+}
+@theme {
+  --color-skyblue: #95B4D9; /* sky blue */
+  --color-sagegreen: #9FA088; /* Sage green */
+  --color-peach: #DDBFC1; /* Peach */
+}

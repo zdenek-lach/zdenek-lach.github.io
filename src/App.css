@@ -1,0 +1,135 @@
+/* Ensure native smooth scrolling; Tailwind's utilities still apply (imported in index.css) */
+:root {
+  --safe-top: env(safe-area-inset-top);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+.section {
+	min-height: calc(100vh - 8rem); /* account for spacious header */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 4.5rem 1.25rem;
+	box-sizing: border-box;
+	transition: background 400ms ease, color 300ms ease;
+}
+
+.section-title { /* replaced with tailwind */
+	font-size: 2.25rem;
+	margin-bottom: 0.75rem;
+	color: #0f172a;
+}
+
+.section-sub {
+	text-align: center;
+	font-size: 1.125rem;
+	color: #475569;
+	max-width: 85rem;
+}
+
+/* Small screens: reduce header offset */
+@media (max-width: 640px) {
+	.section {
+		min-height: calc(100vh - 6rem);
+	}
+}
+
+/* Content container to constrain text width */
+.content-wrap {
+	width: 100%;
+	max-width: 64rem;
+	margin: 0 auto;
+	text-align: center;
+}
+/* card-like inner container for gentle contrast */
+.content-card {
+	position: relative;
+	overflow: hidden;
+	padding: 2.25rem;
+	border-radius: 1rem;
+	background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+	border: 1px solid rgba(255,255,255,0.6);
+	box-shadow: 0 12px 40px rgba(15,23,42,0.07);
+	backdrop-filter: blur(8px) saturate(120%);
+}
+
+.content-card .sheen {
+	position: absolute;
+	inset: 0;
+}
+@import "tailwindcss";
+
+/* Gallery grid tweaks */
+.grid-gallery {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+}
+
+@media (min-width: 768px) {
+	.grid-gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* FAQ styles */
+details[open] { background: rgba(255,255,255,0.85); }
+details summary { list-style: none; }
+details summary::-webkit-details-marker { display:none; }
+
+/* Smooth details (FAQ) open/close animation */
+details {
+	transition: background 240ms ease;
+	overflow: hidden;
+}
+details > summary {
+	display: list-item;
+}
+details p {
+	max-height: 0;
+	opacity: 0;
+	transform: translateY(-6px);
+	transition: max-height 360ms ease, opacity 360ms ease, transform 360ms ease;
+}
+details[open] p {
+	max-height: 400px; /* generous max */
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Dropzone / upload thumbnails */
+.dropzone-preview img { display: block; width: 100%; height: 100%; object-fit: cover }
+.dropzone-preview { width: 5rem; height: 5rem; border-radius: 0.5rem; overflow: hidden; border: 1px solid rgba(0,0,0,0.06) }
+
+/* Lightbox / preview overlay styles */
+.lightbox-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+}
+.lightbox-frame {
+	background: white;
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+	box-shadow: 0 30px 80px rgba(2,6,23,0.5);
+	max-width: 92vw;
+	max-height: 92vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.lightbox-frame img { display: block; border-radius: 0.5rem; max-width: 88vw; max-height: 88vh; width: auto; height: auto; object-fit: contain }
+
+/* Fade-in for lightbox */
+@keyframes fadeInScale {
+	from { opacity: 0; transform: scale(0.98) }
+	to { opacity: 1; transform: scale(1) }
+}
+.lightbox-animate { animation: fadeInScale 240ms cubic-bezier(.2,.8,.2,1) both }
+
